@@ -3,12 +3,12 @@
 Plugin Name: Custom Related Posts
 Plugin URI: http://bootstrapped.ventures
 Description: Manually define related posts for any custom post type
-Version: 1.0
+Version: 1.4
 Author: Bootstrapped Ventures
 Author URI: http://bootstrapped.ventures
 License: GPLv3
 */
-define( 'CRP_VERSION', '1.0' );
+define( 'CRP_VERSION', '1.4' );
 
 class CustomRelatedPosts {
 
@@ -124,6 +124,7 @@ class CustomRelatedPosts {
         $this->helper( 'ajax' );
         $this->helper( 'cache' );
         $this->helper( 'css' );
+        $this->helper( 'giveaway' );
         $this->helper( 'meta_box' );
         $this->helper( 'output' );
         $this->helper( 'overview_page' );

@@ -39,7 +39,8 @@ class CRP_Output {
         $relations_output = '';
         foreach( $relations as $relation ) {
             if( $relation['status'] == 'publish' ) {
-                $relations_output .= apply_filters( 'crp_output_list_item', '<li><a href="' . $relation['permalink'] . '">' . $relation['title'] . '</a></li>', $post_id );
+                $link_target = CustomRelatedPosts::option( 'output_open_in_new_tab', '0' ) == '1' ? ' target="_blank"' : '';
+                $relations_output .= apply_filters( 'crp_output_list_item', '<li><a href="' . $relation['permalink'] . '"' . $link_target . '>' . $relation['title'] . '</a></li>', $post_id, $relation );
             }
         }
 

@@ -34,7 +34,8 @@ class CRP_Ajax {
             $args = array(
                 's' => $term,
                 'post_type' => CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) ),
-                'post_status' => 'any',
+                'post_status' => CustomRelatedPosts::option( 'search_post_status', 'any' ),
+                'posts_per_page' => intval( CustomRelatedPosts::option( 'search_number_of_posts', 15 ) ),
                 'orderby' => 'title',
                 'order' => 'ASC',
             );
@@ -63,9 +64,9 @@ class CRP_Ajax {
                         $html .= '<div class="button" disabled>' . __( 'Already linked', 'custom-related-posts' ) . '</div>';
                     } else {
                         $disabled = array_key_exists( $post->ID, $relations_to ) || array_key_exists( $post->ID, $relations_from ) ? ' disabled' : '';
-                        $html .= '<button class="button" onclick="CustomRelatedPosts.linkTo(' . $post->ID . ')"' . $disabled . '>' . __( 'To', 'custom-related-posts' ) . '</button>';
-                        $html .= '<button class="button button-primary" onclick="CustomRelatedPosts.linkBoth(' . $post->ID . ')">' . __( 'Both', 'custom-related-posts' ) . '</button>';
-                        $html .= '<button class="button" onclick="CustomRelatedPosts.linkFrom(' . $post->ID . ')"' . $disabled . '>' . __( 'From', 'custom-related-posts' ) . '</button>';
+                        $html .= '<button class="button" onclick="event.preventDefault(); CustomRelatedPosts.linkTo(' . $post->ID . ')"' . $disabled . '>' . __( 'To', 'custom-related-posts' ) . '</button>';
+                        $html .= '<button class="button button-primary" onclick="event.preventDefault(); CustomRelatedPosts.linkBoth(' . $post->ID . ')">' . __( 'Both', 'custom-related-posts' ) . '</button>';
+                        $html .= '<button class="button" onclick="event.preventDefault(); CustomRelatedPosts.linkFrom(' . $post->ID . ')"' . $disabled . '>' . __( 'From', 'custom-related-posts' ) . '</button>';
                     }
 
                     $html .= '</td>';
@@ -86,40 +87,10 @@ class CRP_Ajax {
             $base_id = intval( $_POST['base'] );
             $target_id = intval( $_POST['target'] );
 
-            $base = get_post( $base_id );
-            $target = get_post( $target_id );
+            $from = $_POST['from'] == 'true' ? true : false;
+            $to = $_POST['to'] == 'true' ? true : false;
 
-            $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
-
-            if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
-                $from = $_POST['from'] == 'true' ? true : false;
-                $to = $_POST['to'] == 'true' ? true : false;
-
-                $base_data = CustomRelatedPosts::get()->relation_data( $base );
-                $target_data = CustomRelatedPosts::get()->relation_data( $target );
-
-                // Current Relations
-                $base_relations_from = CustomRelatedPosts::get()->relations_from( $base_id );
-                $base_relations_to = CustomRelatedPosts::get()->relations_to( $base_id );
-                $target_relations_from = CustomRelatedPosts::get()->relations_from( $target_id );
-                $target_relations_to = CustomRelatedPosts::get()->relations_to( $target_id );
-
-                if( $from ) {
-                    $base_relations_from[$target_id] = $target_data;
-                    $target_relations_to[$base_id] = $base_data;
-
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_to( $target_id, $target_relations_to );
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_from( $base_id, $base_relations_from );
-                }
-
-                if( $to ) {
-                    $base_relations_to[$target_id] = $target_data;
-                    $target_relations_from[$base_id] = $base_data;
-
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_to( $base_id, $base_relations_to );
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_from( $target_id, $target_relations_from );
-                }
-            }
+            CustomRelatedPosts::get()->helper( 'relations' )->add_relation( $base_id, $target_id, $from, $to );
         }
 
         die();
@@ -132,37 +103,10 @@ class CRP_Ajax {
             $base_id = intval( $_POST['base'] );
             $target_id = intval( $_POST['target'] );
 
-            $base = get_post( $base_id );
-            $target = get_post( $target_id );
+            $from = $_POST['from'] == 'true' ? true : false;
+            $to = $_POST['to'] == 'true' ? true : false;
 
-            $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
-
-            if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
-                $from = $_POST['from'] == 'true' ? true : false;
-                $to = $_POST['to'] == 'true' ? true : false;
-
-                // Current Relations
-                $base_relations_from = CustomRelatedPosts::get()->relations_from( $base_id );
-                $base_relations_to = CustomRelatedPosts::get()->relations_to( $base_id );
-                $target_relations_from = CustomRelatedPosts::get()->relations_from( $target_id );
-                $target_relations_to = CustomRelatedPosts::get()->relations_to( $target_id );
-
-                if( $from ) {
-                    unset( $base_relations_from[$target_id] );
-                    unset( $target_relations_to[$base_id] );
-
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_to( $target_id, $target_relations_to );
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_from( $base_id, $base_relations_from );
-                }
-
-                if( $to ) {
-                    unset( $base_relations_to[$target_id] );
-                    unset( $target_relations_from[$base_id] );
-
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_to( $base_id, $base_relations_to );
-                    CustomRelatedPosts::get()->helper( 'relations' )->update_from( $target_id, $target_relations_from );
-                }
-            }
+            CustomRelatedPosts::get()->helper( 'relations' )->remove_relation( $base_id, $target_id, $from, $to );
         }
 
         die();

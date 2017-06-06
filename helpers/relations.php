@@ -9,11 +9,80 @@ class CRP_Relations {
     {
     }
 
+    public function add_relation( $base_id, $target_id, $from, $to )
+    {
+        $base = get_post( $base_id );
+        $target = get_post( $target_id );
+
+        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
+
+        if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
+            $base_data = $this->get_data( $base );
+            $target_data = $this->get_data( $target );
+
+            // Current Relations
+            $base_relations_from = $this->get_from( $base_id );
+            $base_relations_to = $this->get_to( $base_id );
+            $target_relations_from = $this->get_from( $target_id );
+            $target_relations_to = $this->get_to( $target_id );
+
+            if( $from ) {
+                $base_relations_from[$target_id] = $target_data;
+                $target_relations_to[$base_id] = $base_data;
+
+                $this->update_to( $target_id, $target_relations_to );
+                $this->update_from( $base_id, $base_relations_from );
+            }
+
+            if( $to ) {
+                $base_relations_to[$target_id] = $target_data;
+                $target_relations_from[$base_id] = $base_data;
+
+                $this->update_to( $base_id, $base_relations_to );
+                $this->update_from( $target_id, $target_relations_from );
+            }
+        }
+    }
+
+    public function remove_relation( $base_id, $target_id, $from, $to )
+    {
+        $base = get_post( $base_id );
+        $target = get_post( $target_id );
+
+        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
+
+        if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
+
+            // Current Relations
+            $base_relations_from = CustomRelatedPosts::get()->relations_from( $base_id );
+            $base_relations_to = CustomRelatedPosts::get()->relations_to( $base_id );
+            $target_relations_from = CustomRelatedPosts::get()->relations_from( $target_id );
+            $target_relations_to = CustomRelatedPosts::get()->relations_to( $target_id );
+
+            if( $from ) {
+                unset( $base_relations_from[$target_id] );
+                unset( $target_relations_to[$base_id] );
+
+                $this->update_to( $target_id, $target_relations_to );
+                $this->update_from( $base_id, $base_relations_from );
+            }
+
+            if( $to ) {
+                unset( $base_relations_to[$target_id] );
+                unset( $target_relations_from[$base_id] );
+
+                $this->update_to( $base_id, $base_relations_to );
+                $this->update_from( $target_id, $target_relations_from );
+            }
+        }
+    }
+
     public function get_data( $post )
     {
         if( !is_object( $post ) ) $post = get_post( $post );
 
         return array(
+            'id' => $post->ID,
             'title' => $post->post_title,
             'permalink' => get_permalink( $post ),
             'status' => $post->post_status,

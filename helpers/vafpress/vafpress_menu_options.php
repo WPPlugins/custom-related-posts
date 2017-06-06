@@ -13,6 +13,20 @@ $admin_menu = array(
 		    'name' => 'general',
 		    'icon' => 'font-awesome:fa-link',
 		    'controls' => array(
+                array(
+                    'type' => 'section',
+                    'title' => __('Output', 'custom-related-posts'),
+                    'name' => 'general_section_output',
+                    'fields' => array(
+                        array(
+                            'type' => 'toggle',
+                            'name' => 'output_open_in_new_tab',
+                            'label' => __('Open in New Tab', 'custom-related-posts'),
+                            'description' => __( 'Open links to related posts in a new tab.', 'custom-related-posts' ),
+                            'default' => '0',
+                        ),
+                    ),
+                ),
 			    array(
 				    'type' => 'section',
 				    'title' => __('Post Types', 'custom-related-posts'),
@@ -38,8 +52,66 @@ $admin_menu = array(
 					    ),
 				    ),
 			    ),
+                array(
+                    'type' => 'section',
+                    'title' => __('Search', 'custom-related-posts'),
+                    'name' => 'general_section_search',
+                    'fields' => array(
+                        array(
+                            'type' => 'slider',
+                            'name' => 'search_number_of_posts',
+                            'label' => __('Number of Posts', 'custom-related-posts'),
+                            'min' => '1',
+                            'max' => '100',
+                            'step' => '1',
+                            'default' => '15',
+                        ),
+                        array(
+                            'type' => 'select',
+                            'name' => 'search_post_status',
+                            'label' => __('Post Status', 'custom-related-posts'),
+                            'items' => array(
+                                array(
+                                    'value' => 'any',
+                                    'label' => __('Any', 'custom-related-posts'),
+                                ),
+                                array(
+                                    'value' => 'publish',
+                                    'label' => __('Published only', 'custom-related-posts'),
+                                ),
+                            ),
+                            'default' => array(
+                                'any',
+                            ),
+                            'validation' => 'required',
+                        ),
+                    ),
+                ),
 		    ),
 	    ),
+//=-=-=-=-=-=-= IMPORT RELATIONS =-=-=-=-=-=-=
+        array(
+            'title' => __('Import Relations', 'custom-related-posts'),
+            'name' => 'import_relations',
+            'icon' => 'font-awesome:fa-upload',
+            'controls' => array(
+                array(
+                    'type' => 'section',
+                    'title' => __('Import From', 'custom-related-posts'),
+                    'name' => 'secion_import_relations_from',
+                    'fields' => array(
+                        array(
+                            'type' => 'html',
+                            'name' => 'import_relations_xml_example' . $sitehash,
+                            'binding' => array(
+                                'field'    => '',
+                                'function' => 'crp_admin_import_xml',
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
 //=-=-=-=-=-=-= ADVANCED =-=-=-=-=-=-=
         array(
             'title' => __('Advanced', 'custom-related-posts'),

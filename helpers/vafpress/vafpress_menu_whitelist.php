@@ -24,6 +24,13 @@ function crp_admin_post_types()
     return $types;
 }
 
+function crp_admin_import_xml()
+{
+    $example = '<a href="' . CustomRelatedPosts::get()->coreUrl . '/static/relations.xml" target="_blank">' . __( 'Example XML file', 'custom-related-posts' ) . '</a>';
+    return '<a href="'.admin_url( 'options-general.php?page=crp_import_xml' ).'" class="button button-primary" target="_blank">'.__('Import XML', 'custom-related-posts').'</a><br/>' . $example;
+}
+
 VP_Security::instance()->whitelist_function( 'crp_admin_premium_not_installed' );
 VP_Security::instance()->whitelist_function( 'crp_admin_premium_installed' );
 VP_Security::instance()->whitelist_function( 'crp_admin_post_types' );
+VP_Security::instance()->whitelist_function( 'crp_admin_import_xml' );

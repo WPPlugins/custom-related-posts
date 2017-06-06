@@ -3,7 +3,7 @@ Contributors: BrechtVds
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=QG7KZMGFU325Y
 Tags: related posts, manual related posts, widget, custom post type
 Requires at least: 3.5
-Tested up to: 4.2
+Tested up to: 4.8
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -19,6 +19,7 @@ An overview of the features:
 *   Set which **post types** the plugin is active for yourself
 *   Easily define relations in **one or both ways** on the post edit page
 *   Display related posts with a **shortcode or widget**
+*   **Import from XML** using post IDs
 
 This plugin is under active development. Any feature requests are welcome!
 
@@ -46,10 +47,36 @@ It's still an early version of the plugin and we'll be adding new features every
 
 == Changelog ==
 
+= 1.4 =
+* Feature: Setting to open links in a new tab
+* Improvement: WordPress 4.8 compatibility
+* Improvement: $relation variable available in plugin hook
+
+= 1.3 =
+* Improvement: Settings for searching related posts
+
+= 1.2 =
+* Fix: Firefox compatibility problem
+
+= 1.1 =
+* Feature: Import relations from XML
+
 = 1.0 =
 * Very first version of this plugin
 
 == Upgrade notice ==
+
+= 1.4 =
+Update to ensure WordPress 4.8 compatibility
+
+= 1.3 =
+Update to ensure WordPress 4.5 compatibility
+
+= 1.2 =
+Update if you're using Firefox for adding related posts
+
+= 1.1 =
+Update for the ability to import relations from XML
 
 = 1.0 =
 First version, no upgrades needed.
