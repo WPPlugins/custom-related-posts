@@ -17,9 +17,9 @@ foreach( $relation_ids as $relation_id ) {
     if( !$relation_to_exists && $relation_from_exists ) $relations_from_without[] = array_merge( $relations_from[$relation_id], array( 'id' => $relation_id) );
 }
 
-$remove_img_to = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/img/minus.png" class="crp_remove_relation crp_remove_relation_to" title="' . __( 'Remove link to this post', 'custom-related-posts' ). '" />';
-$remove_img_both = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/img/minus.png" class="crp_remove_relation crp_remove_relation_both" title="' . __( 'Remove both link to and from this post', 'custom-related-posts' ). '" />';
-$remove_img_from = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/img/minus.png" class="crp_remove_relation crp_remove_relation_from" title="' . __( 'Remove link from this post', 'custom-related-posts' ). '" />';
+$remove_img_to = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/assets/images/minus.png" class="crp_remove_relation crp_remove_relation_to" title="' . __( 'Remove link to this post', 'custom-related-posts' ). '" />';
+$remove_img_both = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/assets/images/minus.png" class="crp_remove_relation crp_remove_relation_both" title="' . __( 'Remove both link to and from this post', 'custom-related-posts' ). '" />';
+$remove_img_from = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/assets/images/minus.png" class="crp_remove_relation crp_remove_relation_from" title="' . __( 'Remove link from this post', 'custom-related-posts' ). '" />';
 ?>
 <table id="crp_relations">
     <thead>

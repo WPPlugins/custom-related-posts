@@ -86,4 +86,7 @@ class CRP_Widget extends WP_Widget {
     }
 }
 
-add_action( 'widgets_init', create_function( '', 'return register_widget("CRP_Widget");' ) );
+function crp_register_widget() {
+    register_widget( 'CRP_Widget' );
+}
+add_action( 'widgets_init', 'crp_register_widget' );

@@ -3,7 +3,7 @@ Contributors: BrechtVds
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=QG7KZMGFU325Y
 Tags: related posts, manual related posts, widget, custom post type
 Requires at least: 3.5
-Tested up to: 4.8
+Tested up to: 4.9
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -20,6 +20,7 @@ An overview of the features:
 *   Easily define relations in **one or both ways** on the post edit page
 *   Display related posts with a **shortcode or widget**
 *   **Import from XML** using post IDs
+*   **Gutenberg** compatible
 
 This plugin is under active development. Any feature requests are welcome!
 
@@ -47,6 +48,12 @@ It's still an early version of the plugin and we'll be adding new features every
 
 == Changelog ==
 
+= 1.5.0 =
+* Feature: Gutenberg compatibility
+
+= 1.4.1 =
+* Fix: PHP 7 Warning
+
 = 1.4 =
 * Feature: Setting to open links in a new tab
 * Improvement: WordPress 4.8 compatibility
@@ -65,6 +72,12 @@ It's still an early version of the plugin and we'll be adding new features every
 * Very first version of this plugin
 
 == Upgrade notice ==
+
+= 1.5.0 =
+Update to use CRP with the new Gutenberg editor
+
+= 1.4.1 =
+Update when using PHP7
 
 = 1.4 =
 Update to ensure WordPress 4.8 compatibility

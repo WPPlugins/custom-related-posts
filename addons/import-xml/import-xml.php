@@ -10,18 +10,8 @@ class CRP_Import_Xml extends CRP_Addon {
         parent::__construct( $name );
 
         // Actions
-        add_action( 'admin_init', array( $this, 'assets' ) );
         add_action( 'admin_menu', array( $this, 'import_menu' ) );
         add_action( 'admin_menu', array( $this, 'import_manual_menu' ) );
-    }
-
-    public function assets() {
-        CustomRelatedPosts::get()->helper( 'assets' )->add(
-            array(
-                'file' => $this->addonPath . '/css/import_xml.css',
-                'admin' => true,
-            )
-        );
     }
 
     public function import_menu() {

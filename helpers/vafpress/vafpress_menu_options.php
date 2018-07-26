@@ -5,7 +5,7 @@ $sitehash = substr( md5( CustomRelatedPosts::get()->coreUrl ), 0, 8 );
 
 $admin_menu = array(
     'title' => 'Custom Related Posts ' . __('Settings', 'custom-related-posts'),
-    'logo'  => CustomRelatedPosts::get()->coreUrl . '/img/logo.png',
+    'logo'  => CustomRelatedPosts::get()->coreUrl . '/assets/images/logo.png',
     'menus' => array(
 //=-=-=-=-=-=-= GENERAL =-=-=-=-=-=-=
 	    array(

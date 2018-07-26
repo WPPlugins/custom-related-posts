@@ -17,7 +17,7 @@ if( CustomRelatedPosts::is_premium_active() ) {
 $full_name = $name . ' ' . $version;
 
 // Image directory
-$img_dir = CustomRelatedPosts::get()->coreUrl . '/img/faq/';
+$img_dir = CustomRelatedPosts::get()->coreUrl . '/assets/images/faq/';
 ?>
 
 <div class="wrap about-wrap">

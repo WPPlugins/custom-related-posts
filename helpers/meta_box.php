@@ -18,7 +18,10 @@ class CRP_Meta_Box {
 			    array( $this, 'meta_box_shortcode' ),
 			    $post_type,
 			    'normal',
-			    'high'
+			    'high',
+                array(
+                    '__back_compat_meta_box' => true,
+                )
 		    );
 	    }
     }

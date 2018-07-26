@@ -64,9 +64,9 @@ class CRP_Ajax {
                         $html .= '<div class="button" disabled>' . __( 'Already linked', 'custom-related-posts' ) . '</div>';
                     } else {
                         $disabled = array_key_exists( $post->ID, $relations_to ) || array_key_exists( $post->ID, $relations_from ) ? ' disabled' : '';
-                        $html .= '<button class="button" onclick="event.preventDefault(); CustomRelatedPosts.linkTo(' . $post->ID . ')"' . $disabled . '>' . __( 'To', 'custom-related-posts' ) . '</button>';
-                        $html .= '<button class="button button-primary" onclick="event.preventDefault(); CustomRelatedPosts.linkBoth(' . $post->ID . ')">' . __( 'Both', 'custom-related-posts' ) . '</button>';
-                        $html .= '<button class="button" onclick="event.preventDefault(); CustomRelatedPosts.linkFrom(' . $post->ID . ')"' . $disabled . '>' . __( 'From', 'custom-related-posts' ) . '</button>';
+                        $html .= '<button class="button" onclick="event.preventDefault(); CustomRelatedPosts.admin.Metabox.linkTo(' . $post->ID . ')"' . $disabled . '>' . __( 'To', 'custom-related-posts' ) . '</button>';
+                        $html .= '<button class="button button-primary" onclick="event.preventDefault(); CustomRelatedPosts.admin.Metabox.linkBoth(' . $post->ID . ')">' . __( 'Both', 'custom-related-posts' ) . '</button>';
+                        $html .= '<button class="button" onclick="event.preventDefault(); CustomRelatedPosts.admin.Metabox.linkFrom(' . $post->ID . ')"' . $disabled . '>' . __( 'From', 'custom-related-posts' ) . '</button>';
                     }
 
                     $html .= '</td>';

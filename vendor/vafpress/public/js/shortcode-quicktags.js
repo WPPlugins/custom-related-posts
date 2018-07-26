@@ -1,18 +1,18 @@
 (function($){
 
-	if( typeof QTags !== 'undefined' )
-	{
-		var qt_cb = function(name){
-			return function(){
-				if(!tinyMCE.execCommand(name + '_cmd')) {
+    if( typeof QTags !== 'undefined' )
+    {
+        var qt_cb = function(name){
+            return function(){
+                if(!tinyMCE.execCommand(name + '_cmd')) {
                     vafpress_text_editor_fix.open_lightbox(name);
                 }
-			}
-		}
-		for (var i = 0; i < vp_sg.length; i++) {
-			QTags.addButton( vp_sg[i].name, 'Vafpress', qt_cb(vp_sg[i].name), '', '', vp_sg[i].button_title, 999999 );
-		}
-	}
+            }
+        }
+        for (var i = 0; i < vp_sg.length; i++) {
+            QTags.addButton( vp_sg[i].name, 'Vafpress', qt_cb(vp_sg[i].name), '', '', vp_sg[i].button_title, 999999 );
+        }
+    }
 
 })(jQuery);
 
@@ -65,4 +65,3 @@ vafpress_text_editor_fix.getCodeEditorSelection = function() {
 
     return selectedText;
 };
-

@@ -23,9 +23,9 @@ $dirname = preg_replace('|/+|', '/', $dirname);
 $dir_url = plugin_dir_url(__FILE__);
 
 if( strpos($dir_url, $dirname) === false )
-	$vp_url   = $dir_url;
+    $vp_url   = $dir_url;
 else
-	$vp_url   = trailingslashit(get_template_directory_uri()) . VP_DIR_NAME;
+    $vp_url   = trailingslashit(get_template_directory_uri()) . VP_DIR_NAME;
 
 defined('VP_URL')         or define('VP_URL'        , untrailingslashit($vp_url));
 defined('VP_PUBLIC_URL')  or define('VP_PUBLIC_URL' , VP_URL        . '/public');
