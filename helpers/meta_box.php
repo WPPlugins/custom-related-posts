@@ -9,7 +9,7 @@ class CRP_Meta_Box {
 
     public function add_meta_box()
     {
-	    $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
+	    $post_types = CustomRelatedPosts::setting( 'general_post_types' );
 
 	    foreach( $post_types as $post_type ) {
 		    add_meta_box(

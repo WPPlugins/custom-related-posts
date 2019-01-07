@@ -6,8 +6,14 @@ class CRP_Assets {
 
     public function __construct()
     {
+        add_action( 'wp_enqueue_scripts', array( $this, 'public_enqueue' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'admin_enqueue' ) );
         add_action( 'enqueue_block_editor_assets', array( $this, 'block_assets' ) );
+    }
+
+    public function public_enqueue()
+    {
+        wp_enqueue_style( 'crp-public', CustomRelatedPosts::get()->coreUrl . '/dist/public.css', array(), CRP_VERSION, 'all' );
     }
 
     public function admin_enqueue()

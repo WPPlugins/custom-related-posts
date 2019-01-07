@@ -14,9 +14,7 @@ class CRP_Relations {
         $base = get_post( $base_id );
         $target = get_post( $target_id );
 
-        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
-
-        if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
+        if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) ) {
             $base_data = $this->get_data( $base );
             $target_data = $this->get_data( $target );
 
@@ -49,9 +47,7 @@ class CRP_Relations {
         $base = get_post( $base_id );
         $target = get_post( $target_id );
 
-        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
-
-        if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
+        if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) ) {
 
             // Current Relations
             $base_relations_from = CustomRelatedPosts::get()->relations_from( $base_id );
@@ -92,13 +88,11 @@ class CRP_Relations {
 
     public function get_from( $post_id )
     {
-//        delete_post_meta_by_key( 'crp_relations_from' );
-//        delete_post_meta_by_key( 'crp_relations_to' );
 	    if( !array_key_exists( $post_id, $this->relations_from ) ) {
 		    $relations = get_post_meta( $post_id, 'crp_relations_from', true );
 		    if( !$relations ) $relations = array();
 
-		    $this->relations_from[$post_id] = $relations;
+		    $this->relations_from[$post_id] = $this->maybe_update_cached_relations( $relations );
 	    }
 
 	    return $this->relations_from[$post_id];
@@ -110,7 +104,7 @@ class CRP_Relations {
 			$relations = get_post_meta( $post_id, 'crp_relations_to', true );
 			if( !$relations ) $relations = array();
 
-			$this->relations_to[$post_id] = $relations;
+			$this->relations_to[$post_id] = $this->maybe_update_cached_relations( $relations );
 		}
 
 		return $this->relations_to[$post_id];
@@ -126,5 +120,23 @@ class CRP_Relations {
     {
         $this->relations_from[$post_id] = $relations;
         update_post_meta( $post_id, 'crp_relations_to', $relations );
+    }
+
+    public function maybe_update_cached_relations( $relations ) {
+        $updated_relations = $relations;
+
+        // Check if caching is disabled.
+        if ( ! CustomRelatedPosts::setting( 'cache_relations' ) ) {
+            foreach ( $relations as $id => $relation ) {
+                $updated_relations[ $id ] = $this->get_data( $id );
+            }
+        } else {
+            // Make sure ID is set (wasn't saved in early versions).
+            foreach ( $relations as $id => $relation ) {
+                $updated_relations[ $id ]['id'] = $id;
+            }
+        }
+
+        return $updated_relations;
     }
 }

@@ -8,7 +8,7 @@ class CRP_Output {
 
     public function output_list( $post_id, $args, $widget = false )
     {
-        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
+        $post_types = CustomRelatedPosts::setting( 'general_post_types' );
         if( !in_array( get_post_type( $post_id ), $post_types ) ) return '';
 
         $args = shortcode_atts(
@@ -35,18 +35,6 @@ class CRP_Output {
             $relations = array_reverse( $relations, true );
         }
 
-        // Check if we can output any relations
-        $relations_output = '';
-        foreach( $relations as $relation ) {
-            if( $relation['status'] == 'publish' ) {
-                $link_target = CustomRelatedPosts::option( 'output_open_in_new_tab', '0' ) == '1' ? ' target="_blank"' : '';
-                $relations_output .= apply_filters( 'crp_output_list_item', '<li><a href="' . $relation['permalink'] . '"' . $link_target . '>' . $relation['title'] . '</a></li>', $post_id, $relation );
-            }
-        }
-
-        // Don't output widget if no relations and no text to show
-        if( $relations_output == '' && !$args['none_text'] ) return '';
-
         // Start output
         $output = '';
         if( $widget ) {
@@ -62,15 +50,23 @@ class CRP_Output {
             }
         }
 
-        if( $relations_output == '' ) {
-            $output .= '<p>' . $args['none_text'] . '</p>';
+        // Check if we can output any relations
+        $relations_output = $this->output_relations( $relations );
+
+        if ( $relations_output ) {
+            $output .= $relations_output;
         } else {
-            $output .= '<ul class="crp-list">' . $relations_output . '</ul>';
+            if ( $args['none_text'] ) {
+                $output .= '<p>' . $args['none_text'] . '</p>';
+            } else {
+                // Don't output widget if no relations and no text to show
+                return '';
+            }
         }
 
         if( $widget ) $output .= $widget['after_widget'];
 
-        return apply_filters( 'crp_output_list', $output, $post_id );;
+        return apply_filters( 'crp_output_list', $output, $post_id );
     }
 
     public function sortByTitle( $a, $b )
@@ -81,5 +77,83 @@ class CRP_Output {
     public function sortByDate( $a, $b )
     {
         return $a['date'] > $b['date'];
+    }
+
+    public function output_relations( $relations ) {
+        $output = '';
+
+        foreach( $relations as $relation ) {
+            if( $relation['status'] == 'publish' ) {
+                $output .= apply_filters( 'crp_output_list_item', $this->output_relation( $relation ), $post_id, $relation );
+            }
+        }
+
+        if ( $output ) {
+            $tag = CustomRelatedPosts::setting( 'template_container' );
+            $output = '<' . $tag . ' class="crp-list">' . $output . '</' . $tag . '>';
+        }
+
+        return $output;
+    }
+
+    public function output_relation( $relation ) {
+        $classes = array(
+            'crp-list-item',
+        );
+
+        $link_target = CustomRelatedPosts::setting( 'output_open_in_new_tab') ? ' target="_blank"' : '';
+        $tag = 'div' === CustomRelatedPosts::setting( 'template_container' ) ? 'div' : 'li';
+
+        // Image.
+        $image = '';
+        $image_style = CustomRelatedPosts::setting( 'template_image' );
+        
+        $classes[] = 'crp-list-item-image-' . $image_style;
+
+        if ( 'none' !== $image_style ) {
+            $size = CustomRelatedPosts::setting( 'template_image_size' );
+
+            preg_match( '/^(\d+)x(\d+)$/i', $size, $match );
+            if ( ! empty( $match ) ) {
+                $size = array( intval( $match[1] ), intval( $match[2] ) );
+            }
+
+            $image = get_the_post_thumbnail( $relation['id'], $size );
+
+            if ( $image ) {
+                // Prevent image stretching in Gutenberg.
+                $thumb = wp_get_attachment_image_src( get_post_thumbnail_id( $relation['id'] ), $size );
+                if ( $thumb[1] ) {
+                    $style = 'max-width: ' . $thumb[1] . 'px; height: auto;';
+    
+                    if ( false !== stripos( $image, ' style="' ) ) {
+                        $image = str_ireplace( ' style="', ' style="' . $style, $image );
+                    } else {
+                        $image = str_ireplace( '<img ', '<img style="' . $style . '" ', $image );
+                    }
+                }
+
+                $classes[] = 'crp-list-item-has-image';
+                $image = '<div class="crp-list-item-image">' . $image . '</div>';
+            }
+        }
+
+        $output = '<' . $tag . ' class="' . implode( ' ', $classes ) . '">';
+
+        if ( in_array( CustomRelatedPosts::setting( 'template_image' ), array( 'above', 'left' ) ) ) {
+            $output .= $image;
+        }
+
+        $output .= '<div class="class="crp-list-item-title"><a href="' . $relation['permalink'] . '"' . $link_target . '>';
+        $output .= $relation['title'];
+        $output .= '</a></div>';
+
+        if ( in_array( CustomRelatedPosts::setting( 'template_image' ), array( 'below', 'right' ) ) ) {
+            $output .= $image;
+        }
+
+        $output .= '</' . $tag . '>';
+        
+        return $output;
     }
 }

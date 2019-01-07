@@ -10,11 +10,11 @@ class CRP_Migration {
     public function migrate_if_needed()
     {
         // Get current migrated to version
-        $migrate_version = get_option( 'crp_migrate_version', false );
+        $migrated_to_version = get_option( 'crp_migrated_to_version', false );
 
-        if( !$migrate_version ) {
+        if ( ! $migrated_to_version ) {
             $notices = false;
-            $migrate_version = '0.0.1';
+            $migrated_to_version = '0.0.1';
         } else {
             $notices = true;
         }
@@ -24,6 +24,12 @@ class CRP_Migration {
             $migrate_special = $_GET['crp_migrate'];
         }
 
-//        if( $migrate_version < '1.2' ) require_once( CustomRelatedPosts::get()->coreDir . '/helpers/migration/1_2_active_colors.php');
+        if ( version_compare( $migrated_to_version, '1.6.0' ) < 0 ) {
+            require_once( CustomRelatedPosts::get()->coreDir . '/helpers/migration/1_6_settings.php');
+        }
+
+        if ( CRP_VERSION !== $migrated_to_version ) {
+            update_option( 'crp_migrated_to_version', CRP_VERSION );
+        }
     }
 }

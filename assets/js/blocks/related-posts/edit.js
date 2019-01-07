@@ -3,10 +3,13 @@ const {
     PanelBody,
     TextControl,
     RadioControl,
+    Disabled,
+    ServerSideRender,
 } = wp.components;
 const { InspectorControls } = wp.editor;
 const { Component, Fragment } = wp.element;
 
+import '../../../css/public/output.scss';
 import Data from '../data/helpers';
 
 const relationSort = (order_by, order) => {
@@ -92,15 +95,14 @@ class RelatedPostsEdit extends Component {
                             ?
                             <p>{ none_text }</p>
                             :
-                            <ul>
-                                {
-                                    relations.map( (post) => {
-                                        return (
-                                            <li><a href={ post.permalink }>{ post.title }</a></li>
-                                        )
-                                    })
-                                }
-                            </ul>
+                            <Disabled>    
+                                <ServerSideRender
+                                    block="custom-related-posts/related-posts-preview"
+                                    attributes={ {
+                                        relations
+                                    } }
+                                />
+                            </Disabled>
                         }
                     </Fragment>
                 }

@@ -11,7 +11,7 @@ class CRP_Cache {
     public function updated_post( $id, $post )
     {
         $update_post_post_type = $post->post_type;
-        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
+        $post_types = CustomRelatedPosts::setting( 'general_post_types' );
 
         if( in_array( $update_post_post_type, $post_types ) ) {
             $updated_data = CustomRelatedPosts::get()->relation_data( $post );

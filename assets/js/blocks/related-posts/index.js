@@ -1,7 +1,5 @@
 const { __ } = wp.i18n;
 const { registerBlockType } = wp.blocks;
-const { Button, Modal } = wp.components;
-const { Fragment } = wp.element;
 
 import edit from './edit';
 

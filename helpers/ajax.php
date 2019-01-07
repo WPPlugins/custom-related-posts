@@ -33,13 +33,14 @@ class CRP_Ajax {
 
             $args = array(
                 's' => $term,
-                'post_type' => CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) ),
-                'post_status' => CustomRelatedPosts::option( 'search_post_status', 'any' ),
-                'posts_per_page' => intval( CustomRelatedPosts::option( 'search_number_of_posts', 15 ) ),
-                'orderby' => 'title',
-                'order' => 'ASC',
+                'post_type' => CustomRelatedPosts::setting( 'general_post_types' ),
+                'post_status' => CustomRelatedPosts::setting( 'search_post_status' ),
+                'posts_per_page' => intval( CustomRelatedPosts::setting( 'search_number_of_posts' ) ),
+                'orderby' => 'date',
+                'order' => 'DESC',
             );
 
+            $args = apply_filters( 'crp_search_args', $args );
             $query = new WP_Query( $args );
 
             $html = '';

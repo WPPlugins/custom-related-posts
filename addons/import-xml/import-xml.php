@@ -41,8 +41,6 @@ class CRP_Import_Xml extends CRP_Addon {
 
         $post_ids = array();
 
-        $post_types = CustomRelatedPosts::option( 'general_post_types', array( 'post', 'page' ) );
-
         $i = 0;
         foreach( $relations as $xml_relation ) {
             $base_id = isset( $xml_relation->attributes()->from ) ? intval( (string) $xml_relation->attributes()->from ) : 0;
@@ -54,7 +52,7 @@ class CRP_Import_Xml extends CRP_Addon {
             $base = get_post( $base_id );
             $target = get_post( $target_id );
 
-            if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) && in_array( $base->post_type, $post_types ) && in_array( $target->post_type, $post_types ) ) {
+            if( $base_id !== $target_id && is_object( $base ) && is_object( $target ) ) {
                 $post_ids[] = $base_id;
                 $post_ids[] = $target_id;
 

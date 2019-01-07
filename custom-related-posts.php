@@ -3,12 +3,12 @@
 Plugin Name: Custom Related Posts
 Plugin URI: http://bootstrapped.ventures
 Description: Manually define related posts for any custom post type
-Version: 1.5.0
+Version: 1.6.0
 Author: Bootstrapped Ventures
 Author URI: http://bootstrapped.ventures
 License: GPLv3
 */
-define( 'CRP_VERSION', '1.5.0' );
+define( 'CRP_VERSION', '1.6.0' );
 
 class CustomRelatedPosts {
 
@@ -66,16 +66,10 @@ class CustomRelatedPosts {
         return false;
     }
 
-    /**
-     * Access a VafPress option with optional default value
-     */
-    public static function option( $name, $default = null )
+    public static function setting( $setting )
     {
-        $option = vp_option( 'crp_option.' . $name );
-
-        return is_null( $option ) ? $default : $option;
+        return self::get()->helper( 'settings' )->get( $setting );
     }
-
 
     public $pluginName = 'custom-related-posts';
     public $coreDir;
@@ -91,11 +85,6 @@ class CustomRelatedPosts {
      */
     public function init()
     {
-        // Load external libraries
-        if( !class_exists( 'VP_AutoLoader' ) ) {
-            require_once( 'vendor/vafpress/bootstrap.php' );
-        }
-
         // Update plugin version
         update_option( $this->pluginName . '_version', CRP_VERSION );
 
@@ -117,10 +106,12 @@ class CustomRelatedPosts {
         // Add core helper directory
         $this->add_helper_directory( $this->coreDir . '/helpers' );
 
-        // Migrate first if needed
-//        $this->helper( 'migration' );
+        // Migrate first if needed, then load settings.
+        $this->helper( 'migration' );
+        $this->helper( 'settings' );
 
         // Load required helpers
+        $this->helper( 'activate' );
         $this->helper( 'ajax' );
         $this->helper( 'api' );
         $this->helper( 'blocks' );
@@ -134,8 +125,6 @@ class CustomRelatedPosts {
         $this->helper( 'relations' );
         $this->helper( 'shortcode' );
         $this->helper( 'support_tab' );
-        $this->helper( 'vafpress_menu' );
-        $this->helper( 'vafpress_shortcode' );
         $this->helper( 'widget' );
 
         // Include required helpers but don't instantiate

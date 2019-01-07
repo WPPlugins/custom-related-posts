@@ -6,7 +6,7 @@ export default {
         const { getCurrentPostId } = select( 'core/editor' );
 
         const postId = getCurrentPostId();
-        const relations = select( 'custom-related-posts' ).getRelations( {
+        const relations = select( 'custom-related-posts' ).getRelations( null, {
             postId,
         } );
     
