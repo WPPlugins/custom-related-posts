@@ -16,7 +16,8 @@ class CRP_Api {
 					'id' => array(
 						'validate_callback' => array( $this, 'api_validate_numeric' ),
 					),
-				),
+                ),
+                'permission_callback' => '__return_true',
             ));
             register_rest_route( 'custom-related-posts/v1', '/relations/(?P<id>\d+)', array(
 				'callback' => array( $this, 'api_add_relation' ),
@@ -26,6 +27,17 @@ class CRP_Api {
 						'validate_callback' => array( $this, 'api_validate_numeric' ),
 					),
                 ),
+                'permission_callback' => '__return_true',
+            ));
+            register_rest_route( 'custom-related-posts/v1', '/relations/(?P<id>\d+)/order', array(
+				'callback' => array( $this, 'api_set_relations_order' ),
+				'methods' => 'PUT',
+				'args' => array(
+					'id' => array(
+						'validate_callback' => array( $this, 'api_validate_numeric' ),
+					),
+                ),
+                'permission_callback' => '__return_true',
             ));
             register_rest_route( 'custom-related-posts/v1', '/relations/(?P<id>\d+)', array(
 				'callback' => array( $this, 'api_remove_relation' ),
@@ -35,6 +47,7 @@ class CRP_Api {
 						'validate_callback' => array( $this, 'api_validate_numeric' ),
 					),
                 ),
+                'permission_callback' => '__return_true',
             ));
             register_rest_route( 'custom-related-posts/v1', '/search', array(
 				'callback' => array( $this, 'api_search' ),
@@ -43,7 +56,8 @@ class CRP_Api {
 					'keyword' => array(
 						'type' => 'string',
 					),
-				),
+                ),
+                'permission_callback' => '__return_true',
 			));
 		}
     }
@@ -62,6 +76,18 @@ class CRP_Api {
             $to = 'to' === $type || 'both' === $type ? true : false;
 
             CustomRelatedPosts::get()->helper( 'relations' )->add_relation( $base_id, $target_id, $from, $to );
+        }
+
+        return $this->api_get_relations( $request );
+    }
+
+    public function api_set_relations_order( $request ) {
+        $base_id = $request['id'];
+
+        if ( current_user_can( 'edit_post', $base_id ) ) {
+            $order = $request['order'];
+
+            CustomRelatedPosts::get()->helper( 'relations' )->set_order( $base_id, $order );
         }
 
         return $this->api_get_relations( $request );
@@ -90,9 +116,19 @@ class CRP_Api {
     }
 
     public function api_search( $request ) {
+        $post_type = sanitize_key( $request['post_type'] );
+        $keyword = sanitize_text_field( $request['keyword'] );
+
+        // Sanitize Post Type.
+        $search_post_types = CustomRelatedPosts::setting( 'general_post_types' );
+
+        if ( ! in_array( $post_type, $search_post_types ) ) {
+            $post_type = $search_post_types;
+        }
+
         $args = array(
-            's' => $request['keyword'],
-            'post_type' => CustomRelatedPosts::setting( 'general_post_types' ),
+            's' => $keyword,
+            'post_type' => $post_type,
             'post_status' => CustomRelatedPosts::setting( 'search_post_status' ),
             'posts_per_page' => intval( CustomRelatedPosts::setting( 'search_number_of_posts' ) ),
             'orderby' => 'date',

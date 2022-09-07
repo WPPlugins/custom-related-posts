@@ -55,9 +55,39 @@ class BV_Structure {
 	 * Get the settings structure.
 	 *
 	 * @since   1.0.0
+	 * @param   mixed $resolve_callbacks Wether to resolve the callbacks.
 	 */
-	public function get_structure() {
-		return apply_filters( $this->bvs->atts['uid'] . '_settings_structure', $this->structure );
+	public function get_structure( $resolve_callbacks = false ) {
+		$structure = apply_filters( $this->bvs->atts['uid'] . '_settings_structure', $this->structure );
+
+		if ( $resolve_callbacks ) {
+			// Loop over structure to find settings with callback.
+			foreach ( $structure as $group_id => $group ) {
+				if ( isset( $group['settings'] ) ) {
+					foreach ( $group['settings'] as $setting_id => $setting ) {
+						if ( isset( $setting['optionsCallback'] ) ) {
+							$structure[ $group_id ]['settings'][ $setting_id ]['options'] = call_user_func( $setting['optionsCallback'], $setting );
+						}
+					}
+				}
+
+				if ( isset( $group['subGroups'] ) ) {
+					foreach ( $group['subGroups'] as $sub_group_id => $sub_group ) {
+						if ( isset( $sub_group['settings'] ) ) {
+							foreach ( $sub_group['settings'] as $setting_id => $setting ) {
+								if ( isset( $setting['optionsCallback'] ) ) {
+									$structure[ $group_id ]['subGroups'][ $sub_group_id ]['settings'][ $setting_id ]['options'] = call_user_func( $setting['optionsCallback'], $setting );
+								}
+							}
+						}
+					}
+				}
+			}
+
+			apply_filters( $this->bvs->atts['uid'] . '_settings_structure_callbacks', $structure );
+		}
+
+		return $structure;
 	}
     
     /**

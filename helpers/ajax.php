@@ -28,12 +28,20 @@ class CRP_Ajax {
     {
         if( check_ajax_referer( 'crp_admin', 'security', false ) )
         {
-            $term = $_POST['term'];
+            $post_type = sanitize_key( $_POST['post_type'] );
+            $term = sanitize_text_field( $_POST['term'] );
             $base_id = intval( $_POST['base'] );
+
+            // Sanitize Post Type.
+            $search_post_types = CustomRelatedPosts::setting( 'general_post_types' );
+
+            if ( ! in_array( $post_type, $search_post_types ) ) {
+                $post_type = $search_post_types;
+            }
 
             $args = array(
                 's' => $term,
-                'post_type' => CustomRelatedPosts::setting( 'general_post_types' ),
+                'post_type' => $post_type,
                 'post_status' => CustomRelatedPosts::setting( 'search_post_status' ),
                 'posts_per_page' => intval( CustomRelatedPosts::setting( 'search_number_of_posts' ) ),
                 'orderby' => 'date',

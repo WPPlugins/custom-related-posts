@@ -13,10 +13,11 @@ let Metabox = {
     search_button: undefined,
     initMetaBox: function() {
         Metabox.post_id = jQuery('#crp_post').val();
+        Metabox.search_post_type = jQuery('#crp_search_post_type');
         Metabox.search_term_field = jQuery('#crp_search_term');
         Metabox.search_button = jQuery('#crp_search_button');
     
-        Metabox.search_button.on('click', function() { Metabox.searchPosts() } );
+        // Trigger search for any if these actions.
         Metabox.search_term_field.on('keydown', function(e) {
             if(e.keyCode == 13) {
                 e.preventDefault();
@@ -24,6 +25,14 @@ let Metabox = {
                 Metabox.searchPosts();
             }
         });
+        Metabox.search_post_type.on('change', function(e) {
+            var search_term = Metabox.search_term_field.val();
+    
+            if(search_term.length > 0) {
+                Metabox.searchPosts();
+            }
+        });
+        Metabox.search_button.on('click', function() { Metabox.searchPosts() } );
     
         jQuery('#crp_relations').on('click', '.crp_remove_relation', function() {
             Metabox.removeRelation(jQuery(this));
@@ -80,6 +89,7 @@ let Metabox = {
             var data = {
                 action: 'crp_search_posts',
                 security: crp_admin.nonce,
+                post_type: Metabox.search_post_type.val(),
                 term: search_term,
                 base: Metabox.post_id
             };

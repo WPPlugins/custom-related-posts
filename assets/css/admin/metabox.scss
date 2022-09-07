@@ -54,12 +54,14 @@
   padding-left: 0;
 }
 
-#crp_search_term {
-  width: 250px;
-}
+#crp_search_input_container {
+  display: flex;
+  align-items: center;
 
-#crp_search_button {
-  position: relative;
+  #crp_search_term {
+    width: 250px;
+    margin: 0 5px;
+  }
 }
 
 .crp_search_results {

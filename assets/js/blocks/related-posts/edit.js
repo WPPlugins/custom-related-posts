@@ -4,22 +4,26 @@ const {
     TextControl,
     RadioControl,
     Disabled,
-    ServerSideRender,
 } = wp.components;
-const { InspectorControls } = wp.editor;
 const { Component, Fragment } = wp.element;
+
+// Backwards compatibility.
+let InspectorControls;
+if ( wp.hasOwnProperty( 'blockEditor' ) ) {
+	InspectorControls = wp.blockEditor.InspectorControls;
+} else {
+	InspectorControls = wp.editor.InspectorControls;
+}
+
+let ServerSideRender;
+if ( wp.hasOwnProperty( 'serverSideRender' ) ) {
+    ServerSideRender = wp.serverSideRender;
+} else {
+    ServerSideRender = wp.components.ServerSideRender;
+}
 
 import '../../../css/public/output.scss';
 import Data from '../data/helpers';
-
-const relationSort = (order_by, order) => {
-    let sortOrder = 'ASC' === order ? 1 : -1;
-
-    return (a,b) => {
-        let result = (a[order_by] < b[order_by]) ? -1 : (a[order_by] > b[order_by]) ? 1 : 0;
-        return result * sortOrder;
-    }
-}
 
 class RelatedPostsEdit extends Component {
     constructor() {
@@ -35,11 +39,7 @@ class RelatedPostsEdit extends Component {
         );
         const hasRelations = relations.length > 0;
 
-        if ( 'rand' !== order_by ) {
-            relations.sort( relationSort( order_by, order ) );
-        }
-
-        const inspectorControls = (
+        const sideBar = (
 			<InspectorControls>
 				<PanelBody title={ __( 'Custom Related Posts Settings' ) }>
                     <TextControl
@@ -59,6 +59,7 @@ class RelatedPostsEdit extends Component {
                         options={ [
                             { label: __( 'Title' ), value: 'title' },
                             { label: __( 'Date' ), value: 'date' },
+                            { label: __( 'Custom' ), value: 'custom' },
                             { label: __( 'Random' ), value: 'rand' },
                         ] }
                         onChange={ ( value ) => setAttributes( { order_by: value } ) }
@@ -78,33 +79,21 @@ class RelatedPostsEdit extends Component {
         
         return (
             <Fragment>
-                { inspectorControls }
+                { sideBar }
                 {
                     ! hasRelations && ! none_text
                     ?
                     <em>{ __( 'This block will be empty until you add a related post.' ) }</em>
                     :
-                    <Fragment>
-                        {
-                            title
-                            &&
-                            <h3>{ title }</h3>
-                        }
-                        {
-                            ! hasRelations
-                            ?
-                            <p>{ none_text }</p>
-                            :
-                            <Disabled>    
-                                <ServerSideRender
-                                    block="custom-related-posts/related-posts-preview"
-                                    attributes={ {
-                                        relations
-                                    } }
-                                />
-                            </Disabled>
-                        }
-                    </Fragment>
+                    <Disabled>    
+                        <ServerSideRender
+                            block="custom-related-posts/related-posts"
+                            attributes={ {
+                                ...attributes,
+                                relations,
+                            }}
+                        />
+                    </Disabled>
                 }
             </Fragment>
         );

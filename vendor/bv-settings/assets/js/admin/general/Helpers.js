@@ -4,13 +4,6 @@ export default {
             return false;
         }
 
-        // Late binding of some options.
-        if ( setting.hasOwnProperty( 'options' ) && 'string' === typeof setting.options ) {
-            if ( bv_settings.options.hasOwnProperty( setting.options ) ) {
-                setting.options = bv_settings.options[ setting.options ];
-            }
-        }
-
         return setting;
     },
     dependencyMet(object, settings) {

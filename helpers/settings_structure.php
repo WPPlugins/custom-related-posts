@@ -18,7 +18,7 @@ $settings_structure = array(
                 'name' => __( 'Post Types', 'custom-related-posts' ),
                 'description' => __( 'Which post types do you want to enable the Related Posts for?', 'custom-related-posts' ),
                 'type' => 'dropdownMultiselect',
-                'options' => 'post_types',
+                'optionsCallback' => function() { return get_post_types( '', 'names' ); },
                 'default' => array( 'post', 'page' ),
             ),
             array(
@@ -107,6 +107,18 @@ $settings_structure = array(
                         'documentation' => 'https://help.bootstrapped.ventures/article/163-changing-the-look-of-the-relations',
                         'type' => 'text',
                         'default' => '50x50',
+                        'dependency' => array(
+                            'id' => 'template_image',
+                            'value' => 'none',
+                            'type' => 'inverse',
+                        ),
+                    ),
+                    array(
+                        'id' => 'template_image_nopin',
+                        'name' => __( 'Disable pinning of images', 'custom-related-posts' ),
+                        'description' => __( 'Add the nopin attribute to the related posts images.', 'custom-related-posts' ),
+                        'type' => 'toggle',
+                        'default' => true,
                         'dependency' => array(
                             'id' => 'template_image',
                             'value' => 'none',

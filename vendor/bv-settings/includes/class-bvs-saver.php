@@ -64,14 +64,11 @@ class BV_Saver {
 					$sanitized_value = call_user_func( $details['sanitize'], $value );
 				}
 
-				// Lazy load options.
-				// TODO Better solution
-				if ( isset( $details['options'] ) && is_string( $details['options'] ) ) {
-					if ( 'post_types' === $details['options'] ) {
-						$details['options'] = get_post_types( '', 'names' );
-					} 
+				// Options callback.
+				if ( isset( $details['optionsCallback'] ) ) {
+					$details['options'] = call_user_func( $details['optionsCallback'], $details );
 				}
-				
+
 				// Default sanitization based on type.
 				if ( is_null( $sanitized_value ) && isset( $details['type'] ) ) {	
 					switch ( $details['type'] ) {

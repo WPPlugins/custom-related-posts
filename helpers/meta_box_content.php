@@ -62,8 +62,26 @@ $remove_img_from = '<img src="' . CustomRelatedPosts::get()->coreUrl . '/assets/
 </table>
 
 <h3><?php _e( 'Add Relation', 'custom-related-posts' ); ?></h3>
-<input type="hidden" id="crp_post" value="<?php echo $post->ID; ?>">
-<input type="search" id="crp_search_term" placeholder="<?php _e( 'Search Term', 'custom-related-posts' ); ?>"> <span id="crp_search_button" class="button"><?php _e( 'Search', 'custom-related-posts' ); ?></span>
+<div id="crp_search_input_container">
+    <input type="hidden" id="crp_post" value="<?php echo $post->ID; ?>">
+    <?php
+    $all_post_types = get_post_types( '', 'objects' );
+    $search_post_types = CustomRelatedPosts::setting( 'general_post_types' );
+
+    $post_types = array_filter( $all_post_types, function( $post_type ) use ( $search_post_types ) {
+        return in_array( $post_type->name, $search_post_types );
+    } );
+    ?>
+    <select id="crp_search_post_type">
+        <option value="" selected><?php _e( 'All Post Types', 'custom-related-posts' ); ?></option>
+        <?php
+        foreach ( $post_types as $post_type => $options ) {
+            echo '<option value="' . esc_attr( $post_type ) . '">' . esc_html( $options->label ) . '</option>';
+        }
+        ?>
+    </select>
+    <input type="search" id="crp_search_term" placeholder="<?php _e( 'Search Term', 'custom-related-posts' ); ?>"> <span id="crp_search_button" class="button"><?php _e( 'Search', 'custom-related-posts' ); ?></span>
+</div>
 <div id="crp_search_results_container">
     <span id="crp_search_results_input" class="crp_search_results"><?php _e( 'Please enter a search term', 'custom-related-posts' ); ?></span>
     <span id="crp_search_results_none" class="crp_search_results"><?php _e( 'No posts found', 'custom-related-posts' ); ?></span>

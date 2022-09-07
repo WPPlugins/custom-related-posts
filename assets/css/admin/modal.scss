@@ -1,13 +1,19 @@
 .crp-add-relations-modal {
     width: 100%;
 
-    .crp-add-relations-search {
-        width: 100%;
-        max-width: 300px;
-        margin-bottom: 10px;
+    .crp-add-relations-input {
+        display: flex;
+        align-items: center;
+
+        .crp-add-relations-search {
+            width: 100%;
+            max-width: 300px;
+            margin: 0 5px;
+        }
     }
 
     .crp-add-relations-posts {
+        margin-top: 10px;
         width: 100%;
 
         th {

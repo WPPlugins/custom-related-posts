@@ -3,12 +3,12 @@ Contributors: BrechtVds
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=QG7KZMGFU325Y
 Tags: related posts, manual related posts, widget, custom post type
 Requires at least: 3.5
-Tested up to: 5.0
+Tested up to: 6.0
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Manual related posts for any custom post type.
+Manual related posts without slowing down your website!
 
 == Description ==
 
@@ -36,13 +36,9 @@ This plugin is under active development. Any feature requests are welcome!
 
 == Frequently asked questions ==
 
-= Is this it? =
+= Do you offer any support? =
 
-It's still an early version of the plugin and we'll be adding new features every few weeks. Let us know what you're looking for and we might be able to include it!
-
-= Who made this? =
-
-[Bootstrapped Ventures](https://bootstrapped.ventures)
+Yes! We pride ourselves on offering awesome support and almost always answer support questions within 24 hours. Send us an email at [support@bootstrapped.ventures](mailto:support@bootstrapped.ventures) whenever you have a question or suggestion!
 
 == Screenshots ==
 
@@ -50,6 +46,33 @@ It's still an early version of the plugin and we'll be adding new features every
 2. Add relations by searching for posts
 
 == Changelog ==
+
+= 1.7.0 =
+* Feature: Manually set order for related posts (Block Editor only)
+* Feature: Setting to disable pinning of related posts images
+* Improvement: Image responsive sizing in some situations
+* Fix: Prevent PHP 8 deprecation notice related to usort
+
+= 1.6.6 =
+* Fix: Block editor preview broken in WordPress 5.8
+
+= 1.6.5 =
+* Fix: Problem when unpinning CRP sidebar in Gutenberg
+
+= 1.6.4 =
+* Fix: Allow removing of relations to permanently deleted posts
+
+= 1.6.3 =
+* Fix: Prevent PHP notice in WordPress 5.5
+
+= 1.6.2 =
+* Feature: Limit by post type when searching for relations
+
+= 1.6.1 =
+* Feature: Thumbnails in output are links as well
+* Improvement: Bring back shortcode button for TinyMCE
+* Fix: Class name error for list item title
+* Fix: PHP notice for missing variable
 
 = 1.6.0 =
 * Feature: Show featured image for related posts
@@ -85,6 +108,26 @@ It's still an early version of the plugin and we'll be adding new features every
 * Very first version of this plugin
 
 == Upgrade notice ==
+= 1.7.0 =
+Ability to manually set related posts order and better PHP 8 compatibility
+
+= 1.6.6 =
+Update to ensure WordPress 5.8 compatibility
+
+= 1.6.5 =
+Update to prevent CRP from disappearing in Gutenberg
+
+= 1.6.4 =
+Update to prevent issues with deleted posts
+
+= 1.6.3 =
+Update for WordPress 5.5 compatibility
+
+= 1.6.2 =
+Ensure compatibility with the latest version of WordPress
+
+= 1.6.1 =
+Fix some minor issues introduced in the previous version
 
 = 1.6.0 =
 Update for some brand new display option

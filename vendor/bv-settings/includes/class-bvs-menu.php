@@ -48,7 +48,7 @@ class BV_Menu {
 	 */
 	public function settings_page_template() {
 		wp_localize_script( 'bv-settings', 'bv_settings', array(
-			'structure' => array_values( $this->bvs->get_structure() ),
+			'structure' => array_values( $this->bvs->get_structure( true ) ),
 			'settings' => $this->bvs->get_settings_with_defaults(),
 			'defaults' => $this->bvs->get_defaults(),
 			'required_addons' => $this->bvs->atts['required_addons'],
@@ -56,9 +56,6 @@ class BV_Menu {
 			'api' => array(
 				'endpoint' => get_rest_url( null, 'bv-settings/v1/' . $this->bvs->atts['uid'] ),
 				'nonce' => wp_create_nonce( 'wp_rest' ),
-			),
-			'options' => array(
-				'post_types' => get_post_types( '', 'names' ),
 			),
 		) );
 

@@ -27,9 +27,13 @@ class CRP_Output {
             usort( $relations, array( $this, 'sortByTitle' ) );
         } elseif( $args['order_by'] == 'date' ) {
             usort( $relations, array( $this, 'sortByDate' ) );
-        } else {
+        } elseif( $args['order_by'] == 'custom' ) {
+            usort( $relations, array( $this, 'sortByOrder' ) );
+        } elseif( $args['order_by'] == 'rand' ) {
             shuffle( $relations );
         }
+
+        // echo '<pre>' . var_export( $relations, true ) . '</pre>';
 
         if( $args['order'] == 'DESC') {
             $relations = array_reverse( $relations, true );
@@ -51,7 +55,7 @@ class CRP_Output {
         }
 
         // Check if we can output any relations
-        $relations_output = $this->output_relations( $relations );
+        $relations_output = $this->output_relations( $relations, $post_id );
 
         if ( $relations_output ) {
             $output .= $relations_output;
@@ -71,15 +75,20 @@ class CRP_Output {
 
     public function sortByTitle( $a, $b )
     {
-        return $a['title'] > $b['title'];
+        return strcmp( $a['title'], $b['title'] );
     }
 
     public function sortByDate( $a, $b )
     {
-        return $a['date'] > $b['date'];
+        return strtotime( $a['date'] ) - strtotime( $b['date'] );
     }
 
-    public function output_relations( $relations ) {
+    public function sortByOrder( $a, $b )
+    {
+        return $a['order']- $b['order'];
+    }
+
+    public function output_relations( $relations, $post_id = false ) {
         $output = '';
 
         foreach( $relations as $relation ) {
@@ -133,8 +142,13 @@ class CRP_Output {
                     }
                 }
 
+                // Disable image pinning.
+                if ( CustomRelatedPosts::setting( 'template_image_nopin' ) ) {
+                    $image = str_ireplace( '<img ', '<img data-pin-nopin="true" ', $image );
+                }
+
                 $classes[] = 'crp-list-item-has-image';
-                $image = '<div class="crp-list-item-image">' . $image . '</div>';
+                $image = '<div class="crp-list-item-image"><a href="' . $relation['permalink'] . '"' . $link_target . '>' . $image . '</a></div>';
             }
         }
 
@@ -144,7 +158,7 @@ class CRP_Output {
             $output .= $image;
         }
 
-        $output .= '<div class="class="crp-list-item-title"><a href="' . $relation['permalink'] . '"' . $link_target . '>';
+        $output .= '<div class="crp-list-item-title"><a href="' . $relation['permalink'] . '"' . $link_target . '>';
         $output .= $relation['title'];
         $output .= '</a></div>';
 

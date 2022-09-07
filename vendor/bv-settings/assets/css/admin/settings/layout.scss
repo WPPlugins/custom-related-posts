@@ -34,18 +34,14 @@
     }
 }
 
-#bvs-settings-buttons,
-#bvs-settings-sidebar {
+#bvs-settings-buttons {
     margin-bottom: 20px;
 }
 
 #bvs-settings-menu,
 .bvs-settings-group {
-    background-color: white;
-    border-radius: 5px;
-
     .bvs-settings-menu-group,
-    .bvs-settings-subgroup, {
+    .bvs-settings-subgroup {
         padding: 6px;
         border-bottom: 1px solid #ddd;
 
@@ -57,6 +53,7 @@
 
 #bvs-settings-menu {
     .bvs-settings-menu-header {
+        background-color: white;
         padding: 10px;
         padding-bottom: 5px;
         text-align: center;
@@ -65,6 +62,7 @@
     }
 
     .bvs-settings-menu-group {
+        background-color: white;
         display: block;
         text-decoration: none;
         color: #444;
@@ -116,6 +114,9 @@
 
 #bvs-settings-container {
     .bvs-settings-group {
+        background-color: white;
+        border-radius: 5px;
+
         padding-bottom: 25px;
         margin-bottom: 25px;
 
@@ -267,11 +268,14 @@
     #bvs-settings-sidebar {
         position: fixed;
         width: 200px;
+        height: 100%;
         max-height: calc(100% - 50px);
-        overflow-y: scroll;
+        display: flex;
+        flex-direction: column;
     }
 
     #bvs-settings-menu {
+        flex: 1;
         height: 100%;
         overflow-y: scroll;
     }

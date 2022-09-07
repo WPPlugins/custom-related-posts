@@ -77,9 +77,10 @@ class BV_Settings {
 	 * Get the settings structure.
 	 *
 	 * @since   1.0.0
+	 * @param   mixed $resolve_callbacks Wether to resolve the callbacks.
 	 */
-	public function get_structure() {
-		return $this->helpers['structure']->get_structure();
+	public function get_structure( $resolve_callbacks = false ) {
+		return $this->helpers['structure']->get_structure( $resolve_callbacks );
 	}
     
     /**

@@ -33,6 +33,7 @@ class CRP_Widget extends WP_Widget {
         $order_by_options = array(
             'title' => __( 'Title', 'custom-related-posts' ),
             'date' => __( 'Date', 'custom-related-posts' ),
+            'custom' => __( 'Custom', 'custom-related-posts' ),
             'rand' => __( 'Random', 'custom-related-posts' ),
         );
         $order_options = array(

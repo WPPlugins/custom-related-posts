@@ -9,7 +9,7 @@ class CRP_Plugin_Action_Link {
 
     public function action_links( $links )
     {
-        $links[] = '<a href="'. get_admin_url(null, 'options-general.php?page=bv_settings_crp') .'">'.__( 'Settings', 'wp-ultimate-recipe' ).'</a>';
+        $links[] = '<a href="'. get_admin_url(null, 'options-general.php?page=bv_settings_crp') .'">'.__( 'Settings', 'custom-related-posts' ).'</a>';
         $links[] = '<a href="https://help.bootstrapped.ventures/collection/155-custom-related-posts" target="_blank">'.__( 'Documentation', 'custom-related-posts' ).'</a>';
 
         return $links;

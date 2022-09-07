@@ -13,11 +13,23 @@ class AddRelationModal extends Component {
 		super( ...arguments );
 
 		this.state = {
+            postType: '',
             search: '',
             posts: [],
             updatingPosts: false,
             needToUpdatePosts: false,
 		}
+    }
+
+    onChangePostType(event) {
+        const postType = event.target.value;
+
+        if ( postType !== this.state.postType ) {
+            this.setState({
+                postType,
+                needToUpdatePosts: this.state.search.length >= 2, // Only update if there is text.
+            });
+        }
     }
 
     onChangeSearch(event) {
@@ -53,6 +65,7 @@ class AddRelationModal extends Component {
 
                 const request = apiFetch( {
                     path: `/custom-related-posts/v1/search?${ stringify( {
+                        post_type: this.state.postType,
                         keyword: this.state.search,
                     } ) }`,
                 } );
@@ -76,14 +89,30 @@ class AddRelationModal extends Component {
                 className="crp-add-relations-modal"
             >
                 <div className="crp-add-relations">
-                    <input
-                        autoFocus
-                        type="text"
-                        placeholder={ __( 'Start typing to search...' ) }
-                        className="crp-add-relations-search"
-                        value={ this.state.search }
-                        onChange={ this.onChangeSearch.bind(this) }
-                    />
+                    <div className="crp-add-relations-input">
+                        <select
+                            value={ this.state.postType }
+                            onChange={ this.onChangePostType.bind(this) }
+                        >
+                            <option value="">{ __( 'All Post Types', 'custom-related-posts' ) }</option>
+                            {
+                                Object.keys(crp_admin.post_types).map( ( postType, index ) => (
+                                    <option
+                                        value={ postType }
+                                        key={ index }
+                                    >{ crp_admin.post_types[ postType ] }</option>
+                                ) )
+                            }
+                        </select>
+                        <input
+                            autoFocus
+                            type="text"
+                            placeholder={ __( 'Start typing to search...' ) }
+                            className="crp-add-relations-search"
+                            value={ this.state.search }
+                            onChange={ this.onChangeSearch.bind(this) }
+                        />
+                    </div>
                     <table className="crp-add-relations-posts">
                         <thead>
                             <tr>
@@ -98,7 +127,7 @@ class AddRelationModal extends Component {
                             ?
                             <tbody>
                                 <tr>
-                                    <td colspan="4">
+                                    <td colSpan="4">
                                         <em>No posts found.</em>
                                     </td>
                                 </tr>
