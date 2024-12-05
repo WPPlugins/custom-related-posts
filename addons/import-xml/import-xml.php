@@ -15,7 +15,7 @@ class CRP_Import_Xml extends CRP_Addon {
     }
 
     public function import_menu() {
-        add_submenu_page( null, __( 'Import XML', 'custom-related-posts' ), __( 'Import XML', 'custom-related-posts' ), 'manage_options', 'crp_import_xml', array( $this, 'import_page' ) );
+        add_submenu_page( '', __( 'Import XML', 'custom-related-posts' ), __( 'Import XML', 'custom-related-posts' ), 'manage_options', 'crp_import_xml', array( $this, 'import_page' ) );
     }
 
     public function import_page() {
@@ -27,7 +27,7 @@ class CRP_Import_Xml extends CRP_Addon {
     }
 
     public function import_manual_menu() {
-        add_submenu_page( null, __( 'Import XML', 'custom-related-posts' ), __( 'Import XML', 'custom-related-posts' ), 'manage_options', 'crp_import_xml_manual', array( $this, 'import_manual_page' ) );
+        add_submenu_page( '', __( 'Import XML', 'custom-related-posts' ), __( 'Import XML', 'custom-related-posts' ), 'manage_options', 'crp_import_xml_manual', array( $this, 'import_manual_page' ) );
     }
 
     public function import_manual_page() {

@@ -3,8 +3,8 @@ Contributors: BrechtVds
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=QG7KZMGFU325Y
 Tags: related posts, manual related posts, widget, custom post type
 Requires at least: 3.5
-Tested up to: 6.0
-Stable tag: trunk
+Tested up to: 6.7
+Stable tag: 1.7.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,15 @@ Yes! We pride ourselves on offering awesome support and almost always answer sup
 2. Add relations by searching for posts
 
 == Changelog ==
+
+= 1.7.3 =
+* Fix: Notice due to incorrect textdomain loading
+
+= 1.7.2 =
+* Fix: Block editor error if related post is broken
+
+= 1.7.1 =
+* Fix: Prevent deprecation warning
 
 = 1.7.0 =
 * Feature: Manually set order for related posts (Block Editor only)
@@ -108,6 +117,15 @@ Yes! We pride ourselves on offering awesome support and almost always answer sup
 * Very first version of this plugin
 
 == Upgrade notice ==
+= 1.7.3 =
+Update to prevent PHP notice
+
+= 1.7.2 =
+Update when experiencing errors in block editor
+
+= 1.7.1 =
+Update to ensure WordPress 6.3 compatibility
+
 = 1.7.0 =
 Ability to manually set related posts order and better PHP 8 compatibility
 

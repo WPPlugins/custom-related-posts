@@ -3,6 +3,10 @@ const { Button, Dashicon } = wp.components;
 const Relation = (props) => {
 	const { post } = props;
 
+	if ( ! post ) {
+		return null;
+	}
+
 	return (
 		<li className="crp-relation">
 			<Button

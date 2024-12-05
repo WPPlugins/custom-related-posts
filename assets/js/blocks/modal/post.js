@@ -9,6 +9,10 @@ import Data from '../data/helpers';
 function Post( props ) {
 	const { post, relationToIDs, relationFromIDs } = props;
 
+	if ( ! post ) {
+		return null;
+	}
+
 	let linked = false;
 	if ( relationToIDs.includes(post.id) && relationFromIDs.includes(post.id) ) {
 		linked = 'both';
